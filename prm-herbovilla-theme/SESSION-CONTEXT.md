@@ -12,7 +12,7 @@
 ## ▶ START HERE — after 2026-12-01
 
 Today's log, revert steps and the full **site health check table** (issues/glitches/errors): `../CHANGES-2026-12-01.md`.
-The 27 Nov list below is still the pending list, minus item A1 (done today).
+The ★ list below is the full pending list. Round 2 details, backups and undo steps are in the CHANGES file.
 
 ### ★ SHOW THIS LIST TO KRISH FIRST (pending after 1 Dec; replaces the 27 Nov list below)
 
