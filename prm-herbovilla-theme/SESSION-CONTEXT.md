@@ -1,6 +1,6 @@
 # Session Context — HerboVilla Shopify Theme
 
-**Last worked:** 2026-12-01 (6 leftover brochures: Aloy, Calcy, Platigem Syrup new; Fenny + Inhaler replaced; all LIVE incl. 27 Nov PDFs; site health check)
+**Last worked:** 2026-12-01, end of day (round 2 live: FAQs link, FAQ text, pack labels; COD decision open; 6 leftover brochures: Aloy, Calcy, Platigem Syrup new; Fenny + Inhaler replaced; all LIVE incl. 27 Nov PDFs; site health check)
 **Project:** PRM HerboVilla Shopify theme
 **Path:** `C:\Users\sonik\Desktop\Everything\last prm update\HerboVilla Shopify\prm-herbovilla-theme` (moved from `Desktop\New\...`)
 **Live theme:** `151479124142` on `prm-herbovilla.myshopify.com` / `prmherbovilla.com`
@@ -13,6 +13,38 @@
 
 Today's log, revert steps and the full **site health check table** (issues/glitches/errors): `../CHANGES-2026-12-01.md`.
 The 27 Nov list below is still the pending list, minus item A1 (done today).
+
+### ★ SHOW THIS LIST TO KRISH FIRST (pending after 1 Dec; replaces the 27 Nov list below)
+
+**A. Decisions (Krish / MD sir)**
+1. **Cash on Delivery:** enable it (Settings → Payments → Manual payment methods) or Claude removes the ~15 COD
+   promises (list in CHANGES-2026-12-01.md, Round 2). Most urgent.
+2. Saheli Cream PDF: OK to push live? (on preview since 24 Nov)
+3. August MRP rollout: cancelled? (the new sheet matches live prices). Don't run `update-prices.py` until he answers.
+4. Cofula sheet ₹287 (typo for ₹187?). Platigem Tablets ₹350 vs MRP ₹337: what pack? Round ₹280.80 / ₹106.50?
+5. ArthoVilla Roll-On price → then add stock and set Active (draft ID 15515864662190).
+6. Nasofresh / Nasofresh Junior (allopathic): sell here or not?
+7. FAQ "no preservatives" claim: check the syrup labels. Brochure claims (Platigem "Dengue, Malaria & Typhoid",
+   "FDA Approved" badges, "regd. medical practitioner" line, Saheli 19 vs 13 herbs) before ads.
+8. ArthoVilla duplicate listings (2 syrups at ₹280; 60ml oil ₹224 vs ₹336). Saheli Anti-Acne Soap sold out.
+9. Pack discounts, review app, cleaner titles, benefits/ingredients, legal block, filters, certification cards.
+
+**B. Krish in admin (needs a human)**
+10. Upload photos: Nasal Inhaler (`PRM Inhaler (2).jpg` first, then `PRM Inhaler.jpg`) and Roll-On (`Arthovilla roll on2.jpg`
+    first, then `Arthovilla roll on.jpg`), all in `All product 3d photo/`.
+11. Check the 3 open orders. Delete the empty `/pages/contact-1` (ID 114383323310). Click the Amazon link on /pages/contact.
+12. ArthoVilla new-design photos: upload to Content → Files, then give Claude the file names (Claude swaps them on all listings).
+13. Before 1 Jul 2027: find the app that is "incompatible with Markets" (Settings → Shipping).
+14. Optional: Dev Dashboard app (read/write_products) for bulk price work; Krish hands the secret over himself.
+
+**C. Krish will send**
+15. Grievance Officer name + designation (legally required, Consumer Protection (E-Commerce) Rules 2020, Rule 4(4)).
+16. Video links; the 11 combo prices; brochures for Platigem Tablets, Rome Caps/Oil, Zymovilla Syrup/Tablets.
+
+**D. Claude, small theme fixes (ask first, preview → OK → live)**
+17. Newsletter aria-label "Translation missing"; faint grey shadow on the left edge; missing `theme-editor.js`;
+    images without width/height. "Free Shipping Above ₹400" on the product page trust row and the announcement bar →
+    "₹400+" wording.
 
 ### Done on 1 Dec (all LIVE, verified on live)
 - New presentations: Aloy Care Soap, Calcyvilla Tablets, Platigem Syrup (also shown on the Platigen combo).
@@ -28,6 +60,25 @@ The 27 Nov list below is still the pending list, minus item A1 (done today).
 - `layout/theme.liquid:143` loads a missing `theme-editor.js`; ~20 `<img>` without width/height (theme check).
 - Claims in the new brochures for the claims review: Platigem "Dengue, Malaria & Typhoid", "FDA Approved" badges.
 
+### 1 Dec round 2 (see "Round 2" in CHANGES-2026-12-01.md)
+- Browser Claude did admin tasks 1–5 (+ Inhaler title, Roll-On DRAFT), all verified live. Its handoff is in
+  `Downloads/HerboVilla-Shopify-handoff-2026-12-01.md`.
+- **LIVE (verified):** FAQs footer link, FAQ ₹400/refund wording, Contact store link, pack picker "1 Pack (2 pcs)".
+  **Backup:** theme **#190278041774** "BACKUP live before 2026-12-01 round 2" (publish it to undo), plus local copies
+  in `backups/live-2026-12-01-before-round2/`. Themes now: live #151479124142, this backup, the old pre-redesign
+  BACKUP #188802629806, preview #190033166510, "Dwell" #150458564782.
+- **BIG OPEN DECISION: Cash on Delivery** is promised in ~15 places but checkout has only Razorpay. Enable COD in admin,
+  or Claude removes the promises.
+- Krish (admin): Inhaler + Roll-On photos (file picker), 3 open orders, delete empty /pages/contact-1, check Amazon link,
+  ArthoVilla new-design photos (upload to Files first), Markets-incompatible app before 1 Jul 2027.
+
+### Admin tasks handed to Krish's browser Claude (1 Dec)
+`../ADMIN-TASKS-FOR-BROWSER-CLAUDE.md`: shipping ₹75/free ≥₹400, Dermo Neem ₹120, FAQ page, ₹ currency format,
+combo photos + descriptions (from the component products' photos by URL), Inhaler photos, Roll-On as DRAFT (₹144
+placeholder), optional Dev Dashboard app. Next session: ask which ones got done, then re-check them on the live site.
+**Grievance Officer:** legally required (Consumer Protection (E-Commerce) Rules 2020, Rule 4(4): name, designation, and
+contact shown on the site). Krish must give the name + designation, and Claude adds them to the 3 policy pages.
+
 ### Krish's asks on 1 Dec (for the read-back)
 1. Do the leftover changes: done (6 PDFs; VedaCold was identical to 27 Nov).
 2. Update the context file and GitHub: done.
@@ -40,7 +91,7 @@ The 27 Nov list below is still the pending list, minus item A1 (done today).
 
 ## ▶ 2026-11-27 block (older; the 1 Dec block above takes precedence)
 
-### ★ SHOW THIS LIST TO KRISH FIRST when he opens the next session
+### 27 Nov list (superseded by the 1 Dec ★ list above; kept for reference)
 
 **A. Questions for Krish**
 1. ~~Push today's PDFs live?~~ **DONE 1 Dec** (pushed live with the 1 Dec brochures).

@@ -88,6 +88,7 @@
   .combo-pack-card.selected { border-color: var(--color-primary); background: #f3faf5; }
   .combo-pack-card__title { font-size: .82rem; font-weight: 600; color: var(--color-text-light); }
   .combo-pack-card.selected .combo-pack-card__title { color: var(--color-primary); }
+  .combo-pack-card__pcs { display: block; font-size: .72rem; font-weight: 500; opacity: .8; }
   .combo-pack-card__price { font-size: 1.08rem; font-weight: 700; color: var(--color-text); line-height: 1.2; }
   .combo-pack-card__mrp { font-size: .74rem; color: var(--color-text-light); }
   .combo-pack-card__discount { font-size: .74rem; color: #15803d; font-weight: 700; }
@@ -577,12 +578,22 @@
             {%- if block.type == 'combo_pack' -%}{%- assign has_combos = true -%}{%- break -%}{%- endif -%}
           {%- endfor -%}
           {%- if has_combos -%}
+            {%- comment -%}
+              Listings sold as "pack of N" (e.g. 2 soaps): label the cards "1 Pack (2 pcs)", "Pack of 3 (6 pcs)"
+              so "Single" isn't mistaken for one piece. (2026-12-01)
+            {%- endcomment -%}
+            {%- assign pcs_per_pack = 1 -%}
+            {%- assign t_nospace = product.title | downcase | remove: ' ' -%}
+            {%- if t_nospace contains 'packof' -%}
+              {%- assign pcs_per_pack = t_nospace | split: 'packof' | last | slice: 0, 1 | plus: 0 -%}
+              {%- if pcs_per_pack < 1 -%}{%- assign pcs_per_pack = 1 -%}{%- endif -%}
+            {%- endif -%}
             <div class="combo-packs">
               <span class="pdp-label">Choose pack size</span>
               <div class="combo-packs__grid">
                 <button type="button" class="combo-pack-card selected" data-combo-qty="1" data-override-price="" data-override-mrp="">
                   <span class="combo-pack-card__tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
-                  <span class="combo-pack-card__title">Single</span>
+                  <span class="combo-pack-card__title">{%- if pcs_per_pack > 1 -%}1 Pack <span class="combo-pack-card__pcs">({{ pcs_per_pack }} pcs)</span>{%- else -%}Single{%- endif -%}</span>
                   <span class="combo-pack-card__price">{% render 'inr-price', cents: current_variant.price %}</span>
                   <span class="combo-pack-card__mrp" hidden></span>
                   <span class="combo-pack-card__discount" hidden></span>
@@ -603,7 +614,7 @@
                     <button type="button" class="combo-pack-card" data-combo-qty="{{ c_qty }}" data-override-price="{{ c_override_price }}" data-override-mrp="{{ c_override_mrp }}" {{ block.shopify_attributes }}>
                       {%- if block.settings.best_value -%}<span class="combo-pack-card__best">Best Value</span>{%- endif -%}
                       <span class="combo-pack-card__tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
-                      <span class="combo-pack-card__title">{{ block.settings.label | default: 'Combo Pack' }}</span>
+                      <span class="combo-pack-card__title">{{ block.settings.label | default: 'Combo Pack' }}{%- if pcs_per_pack > 1 -%} <span class="combo-pack-card__pcs">({{ c_qty | times: pcs_per_pack }} pcs)</span>{%- endif -%}</span>
                       <span class="combo-pack-card__price">{% render 'inr-price', cents: c_price_cents %}</span>
                       <span class="combo-pack-card__mrp" hidden></span>
                       <span class="combo-pack-card__discount" hidden></span>
