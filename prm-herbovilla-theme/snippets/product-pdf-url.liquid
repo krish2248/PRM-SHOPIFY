@@ -43,7 +43,9 @@
       assign files = 'pynil-oint.pdf,pynil-caps.pdf'
     when 'saheli-soap-cream-combo'
       assign files = 'saheli-soap.pdf,saheli-cream.pdf'
-    when 'platigen-syrup-tablets-combo', 'rome-oil-capsules', 'zymovilla-syrup-tablets-combo'
+    when 'platigen-syrup-tablets-combo'
+      assign files = 'platigem-syrup.pdf'
+    when 'rome-oil-capsules', 'zymovilla-syrup-tablets-combo'
       assign files = 'none'
   endcase
 
@@ -213,6 +215,16 @@
           assign files = 'prm-inhaler.pdf'
         when 'nasofresh'
           assign files = 'nasofresh.pdf'
+        when 'aloy'
+          assign files = 'aloy-care-soap.pdf'
+        when 'calcy'
+          assign files = 'calcy-villa-tabs.pdf'
+        when 'platigem'
+          if form == 'syrup'
+            assign files = 'platigem-syrup.pdf'
+          else
+            assign files = 'none'
+          endif
         when 'artho'
           if s contains 'roll on' or s contains 'roll-on' or s contains 'rollon'
             assign files = 'artho-roll-on.pdf'
@@ -228,7 +240,7 @@
           endcase
         else
           comment
-            No presentation yet (rome, platigem, zymo, aloy, calcy).
+            No presentation yet (rome, platigen, zymo; platigem tablets above).
           endcomment
           assign files = 'none'
       endcase
@@ -268,6 +280,8 @@
           assign label = 'Cofula Syrup'
         when 'vedacold-cv-675.pdf'
           assign label = 'VedaCold-CV 675'
+        when 'platigem-syrup.pdf'
+          assign label = 'Platigem Syrup'
         else
           assign label = ''
       endcase

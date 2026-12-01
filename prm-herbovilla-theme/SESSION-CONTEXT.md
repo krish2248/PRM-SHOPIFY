@@ -1,6 +1,6 @@
 # Session Context — HerboVilla Shopify Theme
 
-**Last worked:** 2026-11-27 (leftover folder: VedaCold + Inhaler PDFs on preview, live push blocked pending OK; new price sheet compared)
+**Last worked:** 2026-12-01 (6 leftover brochures: Aloy, Calcy, Platigem Syrup new; Fenny + Inhaler replaced; all LIVE incl. 27 Nov PDFs; site health check)
 **Project:** PRM HerboVilla Shopify theme
 **Path:** `C:\Users\sonik\Desktop\Everything\last prm update\HerboVilla Shopify\prm-herbovilla-theme` (moved from `Desktop\New\...`)
 **Live theme:** `151479124142` on `prm-herbovilla.myshopify.com` / `prmherbovilla.com`
@@ -9,17 +9,41 @@
 
 ---
 
-## ▶ START HERE — after 2026-11-27
+## ▶ START HERE — after 2026-12-01
 
-Today's log, live-push command and revert steps: `../CHANGES-2026-11-27.md`. 24 Nov block below is still valid except
-where this block updates it.
+Today's log, revert steps and the full **site health check table** (issues/glitches/errors): `../CHANGES-2026-12-01.md`.
+The 27 Nov list below is still the pending list, minus item A1 (done today).
+
+### Done on 1 Dec (all LIVE, verified on live)
+- New presentations: Aloy Care Soap, Calcyvilla Tablets, Platigem Syrup (also shown on the Platigen combo).
+- Replaced: Fenny (new 5-page brochure), Nasal Inhaler (5-page brochure, "Best channel margin" line removed).
+- The 27 Nov PDFs (VedaCold-CV 675, Cofula+VedaCold combo) went live with the same push. 27 Nov item A1 is CLOSED.
+- **T&C page checked: showing fine** on desktop and phone (`/pages/terms-and-conditions`, footer link). Grievance
+  Officer name still blank.
+- Still without a presentation: Platigem Tablets, Rome Caps/Oil, Zymovilla Syrup/Tablets, Rome/ZymoVilla combos.
+
+### New issues found on 1 Dec (Claude can fix; needs Krish's OK, preview first)
+- Newsletter input aria-label reads "Translation missing: en.newsletter.label" (`sections/newsletter.liquid:217`).
+- Faint grey shadow down the left edge of every page (desktop + mobile), likely the off-screen drawer shadow.
+- `layout/theme.liquid:143` loads a missing `theme-editor.js`; ~20 `<img>` without width/height (theme check).
+- Claims in the new brochures for the claims review: Platigem "Dengue, Malaria & Typhoid", "FDA Approved" badges.
+
+### Krish's asks on 1 Dec (for the read-back)
+1. Do the leftover changes: done (6 PDFs; VedaCold was identical to 27 Nov).
+2. Update the context file and GitHub: done.
+3. Push it live: done and verified.
+4. Note all issues, glitches and errors: done (table in CHANGES-2026-12-01.md).
+5. Is the T&C page showing: yes.
+6. List the to-do list: given at the end of the session.
+
+---
+
+## ▶ 2026-11-27 block (older; the 1 Dec block above takes precedence)
 
 ### ★ SHOW THIS LIST TO KRISH FIRST when he opens the next session
 
 **A. Questions for Krish**
-1. **Push today's PDFs live?** VedaCold-CV 675, Cofula+VedaCold combo (both PDFs) and Nasal Inhaler presentations are
-   verified on preview #190033166510. The live push was blocked by the permission check; needs his "push live"
-   (command in CHANGES-2026-11-27.md).
+1. ~~Push today's PDFs live?~~ **DONE 1 Dec** (pushed live with the 1 Dec brochures).
 2. **Saheli Cream PDF: OK to push live?** (carried from 24 Nov, still waiting)
 3. **New price sheet matches live prices**, so is the August MRP rollout cancelled? Do not run `update-prices.py` until
    he answers.
