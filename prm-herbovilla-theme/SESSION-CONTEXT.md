@@ -1,13 +1,32 @@
 # Session Context — HerboVilla Shopify Theme
 
-**Last worked:** 2026-12-01, end of day (round 2 live: FAQs link, FAQ text, pack labels; COD decision open; 6 leftover brochures: Aloy, Calcy, Platigem Syrup new; Fenny + Inhaler replaced; all LIVE incl. 27 Nov PDFs; site health check)
+**Last worked:** 2026-12-18 (24 updated presentation PDFs from `upload-to-shopify/` LIVE, verified; no code changes)
 **Project:** PRM HerboVilla Shopify theme
-**Path:** `C:\Users\sonik\Desktop\Everything\last prm update\HerboVilla Shopify\prm-herbovilla-theme` (moved from `Desktop\New\...`)
+**Path:** ⚠ TWO local copies exist: `C:\Users\sonik\Desktop\APK TRIAL\last prm update\...` (used 18 Dec) and
+`C:\Users\sonik\Desktop\Everything\last prm update\...` (used 27 Nov + 1 Dec). **Always `git fetch` + `git merge --ff-only
+origin/main` before starting**; on 18 Dec the APK TRIAL copy was 4 commits behind and missed the 1 Dec context.
 **Live theme:** `151479124142` on `prm-herbovilla.myshopify.com` / `prmherbovilla.com`
 **Push command:** `shopify theme push --theme 151479124142 --allow-live --force --only <path>`
 **GitHub:** `https://github.com/krish2248/PRM-SHOPIFY.git` (branch `main`)
 
 ---
+
+## ▶ 2026-12-18 session (newest; the 1 Dec ★ list below is still the pending list)
+
+Log, file table and revert: `../CHANGES-2026-12-18.md`.
+- **LIVE, verified:** 24 presentations replaced with Krish's new versions (Lee Syrup + Caps, Obeevilla, Prince Gel + Liquid,
+  Castor Softgel, Kesar Baby Soap, Saheli Syrup, Brenovilla, Cofula + Cofula Junior, Cut Care, Dermo Neem Soap, Dermovilla
+  Soap/Capsules/Syrup, Dyril Plus, Gluco Villa, Harry Capsules/Drops/Powder/Syrup, Harry-G, Itchi Care). Same file names,
+  so no snippet change. Prince Gel/Liquid and Castor were 7–9 MB; compressed to 1.9–2.7 MB. All 66 product pages: 0 Liquid errors.
+- None of them has a trade/margin line. Claims worth the ads review are listed in the CHANGES file.
+- Not in the folder (still missing): Platigem Tablets, Rome Caps/Oil, Zymovilla Syrup/Tablets (+ Rome/ZymoVilla combos).
+- Combo photo folders in `upload-to-shopify/` were already done on 1 Dec.
+- Preview #190033166510 now has these 24 PDFs too (plus the Saheli Cream PDF still waiting for Krish's OK, A2 below).
+
+### Krish's asks on 18 Dec (for the read-back)
+1. Upload all new presentations from `upload-to-shopify` to Shopify: done, LIVE, verified.
+2. Go through the context files: done (and found/merged the 1 Dec work this copy was missing).
+3. Update git and the context file: done.
 
 ## ▶ START HERE — after 2026-12-01
 
@@ -39,7 +58,8 @@ The ★ list below is the full pending list. Round 2 details, backups and undo s
 
 **C. Krish will send**
 15. Grievance Officer name + designation (legally required, Consumer Protection (E-Commerce) Rules 2020, Rule 4(4)).
-16. Video links; the 11 combo prices; brochures for Platigem Tablets, Rome Caps/Oil, Zymovilla Syrup/Tablets.
+16. Video links; the 11 combo prices; brochures for Platigem Tablets, Rome Caps/Oil, Zymovilla Syrup/Tablets
+    (still missing after the 18 Dec batch).
 
 **D. Claude, small theme fixes (ask first, preview → OK → live)**
 17. Newsletter aria-label "Translation missing"; faint grey shadow on the left edge; missing `theme-editor.js`;
