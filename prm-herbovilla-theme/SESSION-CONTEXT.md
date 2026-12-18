@@ -27,6 +27,9 @@ Log, file table and revert: `../CHANGES-2026-12-18.md`.
 1. Upload all new presentations from `upload-to-shopify` to Shopify: done, LIVE, verified.
 2. Go through the context files: done (and found/merged the 1 Dec work this copy was missing).
 3. Update git and the context file: done.
+4. Session end (18 Dec): Krish said **"keep these pending list for later"**. The pricing questions and the ★ list
+   below (items 1–17) were shown to him and are all still OPEN. Show them again at the start of the next session.
+   No decisions were taken on any of them on 18 Dec.
 
 ## ▶ START HERE — after 2026-12-01
 
