@@ -1,17 +1,107 @@
 # Session Context — HerboVilla Shopify Theme
 
-**Last worked:** 2026-12-18 (24 updated presentation PDFs from `upload-to-shopify/` LIVE, verified; no code changes)
+**Last worked:** 2026-12-21 (audit only, no store/theme change: live + admin re-checked via the Shopify connector;
+pending list consolidated; PDF "prm to do" on the Desktop). Latest **store change** is still 18 Dec (`../CHANGES-2026-12-18.md`).
 **Project:** PRM HerboVilla Shopify theme
-**Path:** ⚠ TWO local copies exist: `C:\Users\sonik\Desktop\APK TRIAL\last prm update\...` (used 18 Dec) and
-`C:\Users\sonik\Desktop\Everything\last prm update\...` (used 27 Nov + 1 Dec). **Always `git fetch` + `git merge --ff-only
-origin/main` before starting**; on 18 Dec the APK TRIAL copy was 4 commits behind and missed the 1 Dec context.
+**Path (MASTER, Krish 21 Dec):** `C:\Users\sonik\Desktop\Everything\last prm update\HerboVilla Shopify\prm-herbovilla-theme`.
+A second clone exists at `C:\Users\sonik\Desktop\APK TRIAL\last prm update\...` (used once, 18 Dec). Work in the master
+folder only. **Always `git fetch` + `git merge --ff-only origin/main` before starting**, in case the other copy was used.
 **Live theme:** `151479124142` on `prm-herbovilla.myshopify.com` / `prmherbovilla.com`
 **Push command:** `shopify theme push --theme 151479124142 --allow-live --force --only <path>`
 **GitHub:** `https://github.com/krish2248/PRM-SHOPIFY.git` (branch `main`)
 
 ---
 
-## ▶ 2026-12-18 session (newest; the 1 Dec ★ list below is still the pending list)
+## ▶ START HERE — after 2026-12-21
+
+The ★ list below is the full pending list, re-checked against live/admin on 21 Dec. The same list is in the PDF
+`C:\Users\sonik\Desktop\prm to do.pdf`. Latest store change and revert steps: `../CHANGES-2026-12-18.md`.
+
+### ★ SHOW THIS LIST TO KRISH FIRST (pending after 21 Dec; replaces the 1 Dec list below)
+
+**Pricing (report first). Checked in admin on 21 Dec**
+| Item | Live on 21 Dec | Needs |
+|---|---|---|
+| Shipping | ₹75 below ₹400, free from ₹400 (2 rates in the General profile) ✅ | — |
+| Products at ₹0 | None ✅ (66 active + 1 draft, all priced) | — |
+| Checkout tax | Inclusive since 13 Nov ✅ (not re-tested 21 Dec) | — |
+| Dermo Neem Soap | ₹120 ✅ | — |
+| August MRP rollout | NOT applied; prices same as 1 Dec | Cancelled? Don't run `update-prices.py` until Krish answers |
+| 11 combo prices | Unchanged: Platigen ₹570, Cofula+VedaCold ₹293, Pynil ₹252, Harry/Zymo/Dermovilla ₹280, Prolax ₹160, Saheli ₹156, Hair Marshal ₹140, ArthoVilla ₹239, Rome ₹374 | Krish's numbers |
+| Paise prices | ₹280.80 on 6 (ArthoVilla tabs, Brenovilla, Calcyvilla, Glucovilla, Zymovilla syrup + tabs); Fenny ₹106.50; Cofula + Cofula Junior ₹187.50 | Round? |
+| Platigem Tablets | ₹350 vs MRP ₹337/strip | Which pack? |
+| Cofula in the 27 Nov sheet | ₹287 vs live ₹187.50 | Typo? |
+| ArthoVilla duplicates | 2 syrups ₹280; old oil listing 60ml ₹224 / 100ml ₹336; new oil ₹336 | MD sir |
+| ArthoVilla Roll-On | DRAFT, ₹144 (MRP ₹160), 0 stock, 0 photos | Price → stock → Active |
+| Pynil Capsules | Listing titled "Pynil Piles Care Combo" at ₹168 (ointment price) | Fix listing first |
+
+**A. Decisions (Krish / MD sir)**
+1. **Cash on Delivery:** enable it (Settings → Payments → Manual payment methods) or Claude removes the ~15 COD promises
+   (list in CHANGES-2026-12-01.md, Round 2). All 4 real orders so far were Razorpay. **Most urgent.**
+2. Saheli Cream PDF: OK to push live? Live still has the April file; the new one is only on preview #190033166510.
+3. August MRP rollout: cancelled? (the 27 Nov sheet matches live prices).
+4. Cofula ₹287 typo? Platigem Tablets pack? Round the paise prices?
+5. ArthoVilla Roll-On price → then stock → Active (draft ID 15515864662190).
+6. Nasofresh / Nasofresh Junior (allopathic): sell here or not?
+7. Claims review before ads: FAQ "no preservatives" (check syrup labels); Platigem "Dengue, Malaria & Typhoid"; "FDA Approved"
+   badges; "regd. medical practitioner only" (on all brochures); Saheli herbs count (13/18/19); from 18 Dec: Gluco Villa
+   "100% Result for Type 2 diabetes", Harry Capsules/Syrup "Rises Sexual Ability", "No side effect", Lee Caps "Cirrhosis",
+   Harry Syrup "1st Time in India", Dermovilla "Psoriasis".
+8. ArthoVilla duplicate listings (MD sir). Saheli Anti-Acne Soap still sold out (stock 0 on 21 Dec).
+9. Pack discounts (ON HOLD), review app, cleaner titles, benefits/ingredients, legal block, filters, certification cards,
+   handle/title swaps (Prince Gel/Liquid, Stenovilla, Dermovilla, Prolax), Saheli Syrup SKU "PRM HARRY-1 SYRUP".
+
+**B. Krish in admin (needs a human)**
+10. Photos: Nasal Inhaler (`PRM Inhaler (2).jpg` first, then `PRM Inhaler.jpg`) and Roll-On (`Arthovilla roll on2.jpg` first,
+    then `Arthovilla roll on.jpg`), all in `All product 3d photo/`. Both still have **0 photos** on 21 Dec. (Claude may be
+    able to upload these through the Shopify connector: try one with Krish's OK.)
+11. "3 open orders" = #1001–#1003 (May–June), paid + fulfilled, only not archived: nothing to ship; archive if wanted.
+    Delete the empty `/pages/contact-1` (ID 114383323310, still there). Click the Amazon link on /pages/contact once.
+12. ArthoVilla new-design photos: upload to Content → Files, then give Claude the file names.
+13. Before 1 Jul 2027: find the app that is "incompatible with Markets" (Settings → Shipping).
+14. Dev Dashboard app: **probably no longer needed.** The Shopify connector has admin GraphQL read + write. Price writes
+    still need Krish's explicit OK per change.
+
+**C. Krish will send**
+15. Grievance Officer name + designation (legally required, Consumer Protection (E-Commerce) Rules 2020, Rule 4(4)).
+16. Video links; the 11 combo prices; brochures for Platigem Tablets, Rome Caps/Oil, Zymovilla Syrup/Tablets (+ Rome/ZymoVilla combos).
+
+**D. Claude, small theme fixes (ask first, preview → OK → live)**
+17. Newsletter aria-label "Translation missing"; faint grey shadow on the left edge; missing `theme-editor.js`
+    (`layout/theme.liquid:143`); ~20 images without width/height; "Free Shipping Above ₹400" → "₹400+" wording on the
+    product trust row and announcement bar.
+
+**E. Low priority (from the 1 Dec browser-Claude handoff)**
+18. Alt text: Inhaler after upload ("PRM Ayurvedic Nasal Inhaler, pack of 4"); Rome single listings; ArthoVilla combo copies.
+19. Unused duplicate ArthoVilla files in Content → Files (0 references). International shipping zone (28 countries, ₹1800,
+    not in any Market): keep or remove. "Shipping Test" abandoned checkout (test@example.com) from 1 Dec: ignore/delete.
+
+**Next (proposed):** COD decision → admin data work through the Shopify connector (with OK) → D17 on preview → the older
+agenda (product page redesign, ads plan). Note: no orders since #1004 on 17 Jun 2026 (#1005/#1006 were cancelled ₹0 tests).
+
+### 2026-12-21 session (audit only; nothing changed on the store or theme)
+- Krish confirmed: the 18 Dec session (APK TRIAL copy) is the latest and true state; **this folder is the master folder**.
+  This copy was fast-forwarded `0c7899b` → `a95dcd9` before any work.
+- **Shopify connector** (small-business plugin) is signed in to the live store: "PRM HerboVilla", Basic plan, INR, IST.
+  Used read-only GraphQL for products/stock/media, orders, pages, themes, theme file checksums, delivery profiles.
+  The public `products.json` returned 429 `local_rate_limited` that day.
+- Live theme drift check (file `checksumMd5` vs local `md5sum`): all code files match git; the only files newer than 1 Dec
+  are the 24 PDFs from 18 Dec. Themes: live #151479124142, preview #190033166510, backups #190278041774 and
+  #188802629806, "Dwell" #150458564782.
+- The 1 Dec browser-Claude handoff (pasted again by Krish) was cross-checked: everything in it is either done (footer FAQs
+  link, FAQ wording, contact store link, pack labels, Kesar/Aloy ₹144 fine) or on the ★ list above.
+- `NEW MRP (2).xls` shows as modified in git in the APK TRIAL copy, but it is byte-identical to the master copy's file.
+
+### Krish's asks on 21 Dec (for the read-back)
+1. Load skills/plugins/MCPs/connectors and memory, go through the context file, say what's left: done.
+2. Go through the pasted 1 Dec browser handoff: done (all items done or on the ★ list).
+3. 18 Dec is the latest and true; this folder is the master folder: recorded here, in `../../CLAUDE.md` and in memory.
+4. Log and record everything in git and the context file: done (commit pushed to GitHub `main`).
+5. Make a PDF of the whole pending/to-do list on the Desktop as "prm to do": `C:\Users\sonik\Desktop\prm to do.pdf`.
+
+---
+
+## ▶ 2026-12-18 session (older; the 21 Dec block above takes precedence)
 
 Log, file table and revert: `../CHANGES-2026-12-18.md`.
 - **LIVE, verified:** 24 presentations replaced with Krish's new versions (Lee Syrup + Caps, Obeevilla, Prince Gel + Liquid,
@@ -31,12 +121,12 @@ Log, file table and revert: `../CHANGES-2026-12-18.md`.
    below (items 1–17) were shown to him and are all still OPEN. Show them again at the start of the next session.
    No decisions were taken on any of them on 18 Dec.
 
-## ▶ START HERE — after 2026-12-01
+## ▶ 2026-12-01 block (older; the 21 Dec block above takes precedence)
 
 Today's log, revert steps and the full **site health check table** (issues/glitches/errors): `../CHANGES-2026-12-01.md`.
-The ★ list below is the full pending list. Round 2 details, backups and undo steps are in the CHANGES file.
+Round 2 details, backups and undo steps are in the CHANGES file.
 
-### ★ SHOW THIS LIST TO KRISH FIRST (pending after 1 Dec; replaces the 27 Nov list below)
+### 1 Dec list (superseded by the 21 Dec ★ list above; kept for reference)
 
 **A. Decisions (Krish / MD sir)**
 1. **Cash on Delivery:** enable it (Settings → Payments → Manual payment methods) or Claude removes the ~15 COD
@@ -412,6 +502,11 @@ When Krish says **"get yesterday's context"**:
 
 > Krish's standing instruction (2026-08-07): **report this section first, before anything else**,
 > at the start of every session. Pricing errors cost money on every order.
+
+> **Current status (re-checked in admin 21 Dec):** see the Pricing table at the top of the ★ list ("START HERE — after
+> 2026-12-21"). It supersedes the older details below: no ₹0 products, shipping ₹75/free ≥₹400 live, Dermo Neem ₹120,
+> MRP rollout still not applied, combo prices unchanged. Admin writes are now possible through the Shopify connector
+> (with Krish's OK), so the "Develop apps / shpat_ token" unblock steps below are obsolete.
 
 ### 2026-11-13 — checkout tax on top of MRP: FIXED the same day
 - **FIXED by Krish in admin (13 Nov afternoon), verified:** 1 × Harry Capsules ₹280 → checkout Total ₹280.00,
