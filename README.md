@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://prm-herbovilla.myshopify.com/">🌿 Visit Store</a> &nbsp;|&nbsp;
+  <a href="https://prmherbovilla.com/">🌿 Visit Store</a> &nbsp;|&nbsp;
   <a href="https://www.prmpharmaceuticals.com/">🏢 Company Website</a> &nbsp;|&nbsp;
   <a href="mailto:contact@prmpharmaceuticals.com">📧 Contact Us</a>
 </p>
@@ -27,7 +27,7 @@
 
 **PRM HerboVilla** is the official online storefront for **PRM Pharmaceuticals** -- a trusted Ayurvedic and herbal healthcare brand from India. We offer 100+ authentic herbal products ranging from syrups, tablets, creams, oils, soaps, and more.
 
-🔗 **Live Store**: [https://prm-herbovilla.myshopify.com/](https://prm-herbovilla.myshopify.com/)
+🔗 **Live Store**: [https://prmherbovilla.com/](https://prmherbovilla.com/)
 
 This repository contains the complete Shopify store setup: custom theme, 500+ product images, collection configs, and setup documentation.
 
@@ -37,9 +37,9 @@ This repository contains the complete Shopify store setup: custom theme, 500+ pr
 
 | Element | Value |
 |---------|-------|
-| **Primary Color** | ![#2D6A4F](https://via.placeholder.com/15/2D6A4F/2D6A4F.png) `#2D6A4F` Herbal Green |
-| **Accent Color** | ![#8B5E3C](https://via.placeholder.com/15/8B5E3C/8B5E3C.png) `#8B5E3C` Earthy Brown |
-| **Background** | ![#FDF8F0](https://via.placeholder.com/15/FDF8F0/FDF8F0.png) `#FDF8F0` Cream/Off-white |
+| **Primary Color** | `#2D6A4F` Herbal Green |
+| **Accent Color** | `#8B5E3C` Earthy Brown |
+| **Background** | `#FDF8F0` Cream/Off-white |
 | **Header Font** | Playfair Display |
 | **Body Font** | Inter |
 
@@ -178,7 +178,7 @@ The **PRM HerboVilla Theme** (v1.0.0) includes:
 | Channel | Details |
 |---------|---------|
 | 🌐 Website | [prmpharmaceuticals.com](https://www.prmpharmaceuticals.com/) |
-| 🛒 Store | [prm-herbovilla.myshopify.com](https://prm-herbovilla.myshopify.com/) |
+| 🛒 Store | [prmherbovilla.com](https://prmherbovilla.com/) |
 | 📧 Email | contact@prmpharmaceuticals.com |
 | 📱 Phone | +91-9227928075 |
 
